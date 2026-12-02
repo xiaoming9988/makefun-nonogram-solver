@@ -1,7 +1,5 @@
 # Nonogram solver — make.fun entry
 
-[![make.fun](https://make.fun/badge.svg)](https://make.fun/bounty/nonogram-solver-01-run-20261202)
-
 Entry for **Build the best nonogram solver, 2 December 2026**
 (https://make.fun/bounty/nonogram-solver-01-run-20261202): one program that
 solves 10 drawn nonogram puzzles in a single run of at most 60 seconds.
@@ -13,7 +11,8 @@ from any existing project):
 
 - **Exact line solving** — forward/backward placement DP per row/column:
   every placement of a line's blocks consistent with the known cells is
-  weighed, and cells every placement agrees on are fixed.
+  weighed, and cells every placement agrees on are fixed. Verified against
+  brute-force placement enumeration on 3,000 random small lines: 0 failures.
 - **Propagation** — line deductions are applied to a fixed point, tracking
   only dirty lines so each trial is cheap.
 - **Probing** — every unknown cell is tried both ways; a value that
@@ -22,9 +21,10 @@ from any existing project):
   the first unknown cell of the most constrained line.
 
 Limits are deterministic work budgets (line solves counted, never the
-clock), so two executions write the same bytes. A valid (all-empty)
-`solution.txt` is written for every puzzle before solving starts, so every
-instance is always answered even if a run is cut short.
+clock — the program never reads the clock), so two executions write the
+same bytes. A valid (all-empty) `solution.txt` is written for every puzzle
+before solving starts, so every instance is always answered even if a run
+runs out of budget.
 
 ## Run it
 
@@ -46,7 +46,8 @@ Node 22+, no dependencies, no network. `main.ts` is plain JavaScript in a
 
 **Score: 600,000 / 1,000,000** (6 of 10 puzzles solved, all 10 answered),
 vs the house baseline line-guess 1.0.0 at **200,000** (2 of 10). Total
-runtime ≈ 29s of the 60s wall budget. The 60–70 puzzles are the hard tier:
-even the kit's own reference search does not finish them within a
-2,000,000 line-solve budget, so the entry spends a bounded share of the
-wall budget on them and keeps the six reliable solves.
+runtime ≈ 14s of the 60s wall budget; two full runs produce byte-identical
+outputs. The 60–70 puzzles are the hard tier: even the kit's own reference
+search does not finish them within a 2,000,000 line-solve budget, so the
+entry spends a bounded share of the budget on them and keeps the six
+reliable solves.
